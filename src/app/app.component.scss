@@ -145,3 +145,33 @@
   color: #64748b;
   margin: 0.75rem 0 0;
 }
+.detail-panel {
+  aside {
+    background-color: #fef3c7;
+    border-left: 4px solid #f59e0b;
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+
+    p {
+      margin: 0 0 0.5rem;
+      color: #78350f;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .app-container {
+    padding: 0.75rem;
+  }
+
+  .error-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filter-section,
+  .results-section,
+  .detail-panel {
+    padding: 0.9rem 1rem;
+  }
+}

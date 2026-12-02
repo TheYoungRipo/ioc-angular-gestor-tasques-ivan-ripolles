@@ -1,93 +1,41 @@
-.main-container {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  max-width: 800px;
-  margin: 2rem auto;
-  padding: 1.5rem;
+import { Component, inject } from '@angular/core';
+import { AsyncPipe, DatePipe } from '@angular/common';
+import { TaskFilterComponent } from './components/task-filter/task-filter.component';
+import { TaskListComponent } from './components/task-list/task-list.component';
+import { Task } from './models/task.model';
+import { SearchCriteria, TaskService } from './services/task.service';
 
-  h1 {
-    color: #1a365d;
-    margin: 0;
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [AsyncPipe, DatePipe, TaskFilterComponent, TaskListComponent],
+  templateUrl: './app.component.html',
+  styleUrl: './app.component.scss'
+})
+export class AppComponent {
+  private taskService = inject(TaskService);
+
+  readonly appName = 'Gestor de Tasques (RA3 - Serveis)';
+  readonly tasks$ = this.taskService.tasks$;
+  readonly loading$ = this.taskService.loading$;
+  readonly error$ = this.taskService.error$;
+
+  selectedTask: Task | null = null;
+
+  onFilterChange(criteria: SearchCriteria): void {
+    this.taskService.search(criteria);
   }
 
-  .error-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1rem 1.25rem;
-    background-color: #fef2f2;
-    border: 2px solid #dc2626;
-    border-radius: 8px;
-    color: #7f1d1d;
-
-    p {
-      margin: 0;
-      font-weight: 600;
-    }
-
-    .retry-btn {
-      padding: 0.5rem 1rem;
-      background-color: #dc2626;
-      color: #ffffff;
-      border: none;
-      border-radius: 4px;
-      font-weight: 600;
-      cursor: pointer;
-
-      &:hover {
-        background-color: #b91c1c;
-      }
-    }
+  onResetFilter(): void {
+    this.taskService.search({ text: '', category: '' });
+    this.selectedTask = null;
   }
 
-  .loading-banner {
-    padding: 1rem 1.25rem;
-    background-color: #eff6ff;
-    border: 1px solid #93c5fd;
-    border-radius: 8px;
-    color: #1e3a8a;
-    font-weight: 600;
+  onRetry(): void {
+    this.taskService.retryLastQuery();
   }
 
-  .card {
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 1rem 1.5rem;
-    background-color: #f8fafc;
-
-    h2 {
-      margin-top: 0;
-      color: #334155;
-    }
-  }
-
-  aside {
-    background-color: #fef3c7;
-    border-left: 4px solid #f59e0b;
-    padding: 0.75rem 1rem;
-    border-radius: 4px;
-
-    p {
-      margin: 0 0 0.5rem;
-      color: #78350f;
-    }
-  }
-}
-
-@media (max-width: 600px) {
-  .main-container {
-    padding: 0.75rem;
-    margin: 0.5rem auto;
-
-    .error-banner {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .card {
-      padding: 1rem;
-    }
+  handleTaskSelected(task: Task): void {
+    this.selectedTask = task;
   }
 }
