@@ -45,6 +45,12 @@ export class TaskService {
     return this.fetchAndFilterTasks(criteria);
   }
 
+  getTaskById(id: string): Observable<Task> {
+    return this.http.get<TaskApiDto>(TASKS_ENDPOINT + '/' + encodeURIComponent(id)).pipe(
+      map(dto => adaptTaskFromApi(dto))
+    );
+  }
+
   search(criteria: SearchCriteria): void {
     this.searchTrigger$.next({ ...criteria });
   }

@@ -1,0 +1,31 @@
+<div class="catalog">
+  <h2>Cerca de tasques</h2>
+
+  @if (error$ | async; as errorMsg) {
+    <div class="error-banner" role="alert" aria-live="assertive">
+      <p>{{ errorMsg }}</p>
+      <button type="button" class="retry-btn" (click)="onRetry()">Reintentar</button>
+    </div>
+  }
+
+  <section class="card" aria-labelledby="filters-title">
+    <h3 id="filters-title">Filtres de cerca i alta</h3>
+    <app-task-filter
+      (filterChange)="onFilterChange($event)"
+      (reset)="onResetFilter()"
+    ></app-task-filter>
+  </section>
+
+  @if (loading$ | async) {
+    <div class="loading-banner" role="status" aria-live="polite">
+      <p>Carregant tasques des de l'API...</p>
+    </div>
+  } @else {
+    @if (tasks$ | async; as tasks) {
+      <section class="card" aria-labelledby="list-title">
+        <h3 id="list-title">Llistat de tasques ({{ tasks.length }})</h3>
+        <app-task-list [tasks]="tasks" (selectTask)="handleTaskSelected($event)"></app-task-list>
+      </section>
+    }
+  }
+</div>

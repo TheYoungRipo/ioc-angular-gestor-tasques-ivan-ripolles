@@ -1,41 +1,33 @@
-import { Component, inject } from '@angular/core';
-import { AsyncPipe, DatePipe } from '@angular/common';
-import { TaskFilterComponent } from './components/task-filter/task-filter.component';
-import { TaskListComponent } from './components/task-list/task-list.component';
-import { Task } from './models/task.model';
-import { SearchCriteria, TaskService } from './services/task.service';
+import { Component, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { filter, map } from 'rxjs';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [AsyncPipe, DatePipe, TaskFilterComponent, TaskListComponent],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  private taskService = inject(TaskService);
+  private router = inject(Router);
+  readonly appName = 'Gestor de tasques';
+  private readonly url = toSignal(
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      map(event => event.urlAfterRedirects)
+    ),
+    { initialValue: this.router.url }
+  );
 
-  readonly appName = 'Gestor de Tasques (RA3 - Serveis)';
-  readonly tasks$ = this.taskService.tasks$;
-  readonly loading$ = this.taskService.loading$;
-  readonly error$ = this.taskService.error$;
-
-  selectedTask: Task | null = null;
-
-  onFilterChange(criteria: SearchCriteria): void {
-    this.taskService.search(criteria);
-  }
-
-  onResetFilter(): void {
-    this.taskService.search({ text: '', category: '' });
-    this.selectedTask = null;
-  }
-
-  onRetry(): void {
-    this.taskService.retryLastQuery();
-  }
-
-  handleTaskSelected(task: Task): void {
-    this.selectedTask = task;
-  }
+  readonly segments = computed(() => this.url().split(/[?#]/)[0].split('/').filter(Boolean));
+  readonly currentPage = computed(() => {
+    const [section, id] = this.segments();
+    if (section === 'tasques' && id) return 'Detall de la tasca';
+    if (section === 'login') return 'Accés';
+    if (section === 'gestio') return 'Gestió';
+    if (section === 'ajuda') return 'Ajuda';
+    return 'Tasques';
+  });
 }

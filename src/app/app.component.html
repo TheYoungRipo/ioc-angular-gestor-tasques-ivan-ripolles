@@ -1,48 +1,28 @@
 <a href="#main-content" class="skip-link">Saltar al contingut principal</a>
-
-<main id="main-content" class="main-container">
-  <h1>{{ appName }}</h1>
-
-  @if (error$ | async; as errorMsg) {
-    <div class="error-banner" role="alert" aria-live="assertive">
-      <p>{{ errorMsg }}</p>
-      <button type="button" class="retry-btn" (click)="onRetry()">Reintentar</button>
-    </div>
-  }
-
-  <section class="card" aria-labelledby="filters-title">
-    <h2 id="filters-title">Filtres de cerca i alta</h2>
-    <app-task-filter
-      (filterChange)="onFilterChange($event)"
-      (reset)="onResetFilter()"
-    ></app-task-filter>
-  </section>
-
-  @if (loading$ | async) {
-    <div class="loading-banner" role="status" aria-live="polite">
-      <p>Carregant tasques des de l'API...</p>
-    </div>
-  } @else {
-    @if (tasks$ | async; as tasks) {
-      <section class="card" aria-labelledby="list-title">
-        <h2 id="list-title">Llistat de Tasques ({{ tasks.length }})</h2>
-        <app-task-list
-          [tasks]="tasks"
-          (selectTask)="handleTaskSelected($event)"
-        ></app-task-list>
-      </section>
-    }
-  }
-
-  @if (selectedTask) {
-    <aside class="note" role="status" aria-live="polite">
-      <h2>Detall de la tasca seleccionada</h2>
-      <p><strong>Títol:</strong> {{ selectedTask.titol }}</p>
-      <p><strong>Descripció:</strong> {{ selectedTask.descripcio }}</p>
-      <p><strong>Categoria:</strong> {{ selectedTask.categoria }}</p>
-      <p><strong>Estat:</strong> {{ selectedTask.estat }}</p>
-      <p><strong>Data:</strong> {{ selectedTask.data | date:'fullDate' }}</p>
-      <p><strong>Hores estimades:</strong> {{ selectedTask.hores }} hores</p>
-    </aside>
-  }
-</main>
+<div class="app-container">
+  <header>
+    <h1>{{ appName }}</h1>
+    <nav class="main-nav" aria-label="Navegació principal">
+      <a routerLink="/tasques" routerLinkActive="active" ariaCurrentWhenActive="page">Tasques</a>
+      <a routerLink="/login" routerLinkActive="active" ariaCurrentWhenActive="page">Accés</a>
+      <a routerLink="/gestio" routerLinkActive="active" ariaCurrentWhenActive="page">Gestió</a>
+      <a routerLink="/ajuda" routerLinkActive="active" ariaCurrentWhenActive="page">Ajuda</a>
+    </nav>
+    <nav class="breadcrumbs" aria-label="Fil d'Ariadna">
+      @if (currentPage() === 'Tasques') {
+        <span aria-current="page">Inici / Tasques</span>
+      } @else {
+        <a routerLink="/tasques">Inici</a>
+        <span aria-hidden="true"> / </span>
+        @if (segments()[0] === 'tasques') {
+          <a routerLink="/tasques">Tasques</a>
+          <span aria-hidden="true"> / </span>
+        }
+        <span aria-current="page">{{ currentPage() }}</span>
+      }
+    </nav>
+  </header>
+  <main id="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

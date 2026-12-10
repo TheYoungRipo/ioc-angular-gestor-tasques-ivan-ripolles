@@ -1,0 +1,35 @@
+.catalog {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+h2, h3 { margin-top: 0; }
+
+.card {
+  padding: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.error-banner, .loading-banner {
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #93c5fd;
+  background: #eff6ff;
+  color: #1e3a8a;
+}
+
+.error-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-color: #fca5a5;
+  background: #fef2f2;
+  color: #991b1b;
+
+  p { margin: 0; }
+}
