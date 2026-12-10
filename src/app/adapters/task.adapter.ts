@@ -19,8 +19,10 @@ export function adaptTaskFromApi(dto: TaskApiDto): Task {
   const rawStatus = typeof dto?.status === 'string' ? dto.status.trim() : 'pendent';
   const rawDate = typeof dto?.dueDate === 'string' ? dto.dueDate.trim() : '2026-11-01';
 
-  const parsedId = Number(dto?.id);
-  const safeId = Number.isFinite(parsedId) && parsedId > 0 ? parsedId : Date.now();
+  const rawId = dto?.id;
+  const safeId = rawId !== undefined && rawId !== null && String(rawId).trim() !== ''
+    ? rawId
+    : Date.now();
 
   const parsedHours = Number(dto?.estimatedHours);
   const safeHours = Number.isFinite(parsedHours) && parsedHours >= 0 ? parsedHours : 1;

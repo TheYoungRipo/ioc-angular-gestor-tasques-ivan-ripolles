@@ -11,6 +11,7 @@
   <section class="card" aria-labelledby="filters-title">
     <h3 id="filters-title">Filtres de cerca i alta</h3>
     <app-task-filter
+      [criteria]="criteria()"
       (filterChange)="onFilterChange($event)"
       (reset)="onResetFilter()"
     ></app-task-filter>

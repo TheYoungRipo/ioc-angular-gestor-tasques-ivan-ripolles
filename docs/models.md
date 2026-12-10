@@ -9,7 +9,7 @@
 
 | Camp API (`TaskApiDto`) | Camp model intern (`Task`) | Transformació / Normalització aplicada |
 | --- | --- | --- |
-| `id` | `id: number` | Conversió numèrica segura (`Number(...)`), amb fallback si no és vàlid. |
+| `id` | `id: string \| number` | Es conserva l’identificador original de l’API per permetre la ruta de detall de RA4, amb fallback si no és vàlid. |
 | `title` | `titol: string` | `trim()` i valor per defecte si queda buit. |
 | `description` | `descripcio: string` | `trim()` i text per defecte si està buit. |
 | `category` | `categoria: string` | `trim()`, minúscules i mapeig a etiqueta llegible (`Desenvolupament`, `Formularis`, etc.). |

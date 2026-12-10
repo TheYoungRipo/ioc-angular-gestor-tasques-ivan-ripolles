@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnDestroy, OnInit, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   AbstractControl,
@@ -56,6 +56,16 @@ export class TaskFilterComponent implements OnInit, OnDestroy {
                              destacada: this.fb.control(false)
   });
 
+  @Input() set criteria(value: SearchCriteria) {
+    const current = this.filterForm.getRawValue();
+    if (current.searchText !== value.text || current.category !== value.category) {
+      this.filterForm.patchValue({
+        searchText: value.text,
+        category: value.category
+      }, { emitEvent: false });
+    }
+  }
+
   @Output() filterChange = new EventEmitter<SearchCriteria>();
   @Output() reset = new EventEmitter<void>();
   @Output() taskCreated = new EventEmitter<void>();
@@ -72,6 +82,7 @@ export class TaskFilterComponent implements OnInit, OnDestroy {
           distinctUntilChanged()
     )
     .subscribe((rawText) => {
+      if (rawText !== searchControl.value) return;
       const text = (rawText ?? '').trim();
       if (searchControl.hasError('minlength')) {
         return;
@@ -115,7 +126,7 @@ export class TaskFilterComponent implements OnInit, OnDestroy {
     this.filterForm.reset({
       searchText: '',
       category: ''
-    });
+    }, { emitEvent: false });
     this.reset.emit();
   }
 
