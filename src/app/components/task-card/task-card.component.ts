@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Task } from '../../models/task.model';
 import { TaskBadgeComponent } from '../task-badge/task-badge.component';
@@ -6,6 +6,7 @@ import { TaskBadgeComponent } from '../task-badge/task-badge.component';
 @Component({
   selector: 'app-task-card',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule, TaskBadgeComponent],
   template: `
   <div class="card" (click)="onSelect()" [class.destacada]="task.destacada">

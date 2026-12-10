@@ -25,7 +25,15 @@
     @if (tasks$ | async; as tasks) {
       <section class="card" aria-labelledby="list-title">
         <h3 id="list-title">Llistat de tasques ({{ tasks.length }})</h3>
-        <app-task-list [tasks]="tasks" (selectTask)="handleTaskSelected($event)"></app-task-list>
+        @defer (on viewport) {
+          <app-task-list [tasks]="tasks" (selectTask)="handleTaskSelected($event)"></app-task-list>
+        } @placeholder {
+          <p role="status">Els resultats es mostraran en arribar al llistat.</p>
+        } @loading {
+          <p role="status">Carregant el component de llista...</p>
+        } @error {
+          <p role="alert">No s'ha pogut carregar el component de llista.</p>
+        }
       </section>
     }
   }
